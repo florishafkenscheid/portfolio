@@ -69,6 +69,9 @@ function useCursorDrift(ref: React.RefObject<HTMLDivElement | null>, drift: numb
  * Colors are driven by CSS variables (--sun-core / --sun-mid / --sun-edge / --sun-glow)
  * so the theme toggle changes its hue without re-rendering.
  *
+ * The radial gradients are the sun itself, the site's signature, so they stay
+ * (taste-skill-ignore: gradient).
+ *
  * Performance: the looping animations are CSS (`animate-halo`, `animate-corona`)
  * and only touch opacity and transform, so the compositor runs them without
  * main-thread work or repainting. Avoid `filter: blur()` and animated `scale`
@@ -166,16 +169,6 @@ export function Sun({ y = 0.62, size = 78, drift = 16 }: SunProps) {
         </motion.div>
       </div>
 
-      {/* Horizon line — sits the sun on something */}
-      <div
-        className="absolute inset-x-0 h-px"
-        style={{
-          top: `${y * 100}%`,
-          background:
-            "linear-gradient(90deg, transparent, var(--hairline) 20%, var(--hairline) 80%, transparent)",
-          opacity: 0.5,
-        }}
-      />
     </div>
   );
 }

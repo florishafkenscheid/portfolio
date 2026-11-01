@@ -22,102 +22,84 @@ const SOCIALS = [
   },
 ] as const;
 
-const EASE = [0.16, 1, 0.3, 1] as const;
-
-function reveal(i: number) {
+// Critically damped: things arrive and settle, nothing overshoots.
+function arrive(i: number) {
   return {
-    initial: { opacity: 0, y: 22 },
+    initial: { opacity: 0, y: 20 },
     animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.9, delay: 0.1 * i, ease: EASE },
-  };
+    transition: { type: "spring", bounce: 0, duration: 0.7, delay: 0.08 * i },
+  } as const;
 }
 
 export function Hero() {
   return (
     <section className="relative mx-auto flex max-w-[1400px] flex-col px-6 md:px-10">
-      {/* Top meta — status */}
-      <motion.div
-        {...reveal(0)}
-        className="flex flex-wrap items-center gap-4 text-mono text-[11px] uppercase tracking-[0.18em] text-[color:var(--ink-subtle)]"
+      {/* The name is painted on the first frame; only what follows it arrives. */}
+      <h1
+        className="text-display text-[clamp(3.5rem,12vw,11rem)] leading-[0.88] tracking-[-0.045em] text-[color:var(--ink)]"
+        style={{ fontVariationSettings: '"opsz" 144, "SOFT" 0' }}
       >
-        <div className="flex items-center gap-3">
-          <span className="inline-block h-1.5 w-1.5 rounded-full bg-[color:var(--accent)] shadow-[0_0_10px_var(--ring)]" />
-          <span>Graduated 2026 · Open to internships</span>
-        </div>
-      </motion.div>
+        Floris
+        <span className="block">Hafkenscheid</span>
+      </h1>
 
-      {/* Display name */}
-      <div className="mt-12 md:mt-16">
-        <motion.h1
-          {...reveal(1)}
-          className="text-display text-[clamp(3.5rem,12vw,11rem)] leading-[0.86] text-[color:var(--ink)]"
-          style={{ fontVariationSettings: '"opsz" 144, "SOFT" 0' }}
-        >
-          Floris
-          <span className="block">
-            Hafkensc
-            <span className="italic" style={{ fontVariationSettings: '"opsz" 144, "SOFT" 100' }}>
-              h
-            </span>
-            eid
-          </span>
-        </motion.h1>
+      <motion.p
+        {...arrive(1)}
+        className="mt-8 sm:max-w-[34ch] text-lg leading-snug text-[color:var(--ink)] sm:text-xl md:mt-10 md:text-2xl"
+      >
+        Lately I&apos;ve been working on authorization and credential
+        reissuance in Rust, and on tools that make Factorio benchmarks
+        repeatable.
+      </motion.p>
 
-        <motion.p
-          {...reveal(2)}
-          className="mt-8 max-w-2xl text-balance text-lg leading-relaxed text-[color:var(--ink-muted)] md:text-xl"
-        >
-          Computer-science graduate. Lately I&apos;ve been working on{" "}
-          <span className="text-[color:var(--ink)]">
-            authorization and credential reissuance in Rust
-          </span>
-          , and on tools that make Factorio benchmarks repeatable.
-        </motion.p>
-      </div>
+      <motion.p
+        {...arrive(2)}
+        className="mt-4 max-w-[46ch] text-base leading-relaxed text-[color:var(--ink-muted)] md:text-lg"
+      >
+        Computer-science graduate, 2026. Open to internships.
+      </motion.p>
 
-      {/* Action row */}
       <motion.div
-        {...reveal(3)}
-        className="mt-12 flex flex-wrap items-center gap-3 md:mt-16"
+        {...arrive(3)}
+        className="mt-10 flex flex-wrap items-center gap-3 md:mt-12"
       >
         <Link
           href="/projects"
-          className="group inline-flex items-center gap-3 rounded-full bg-[color:var(--ink)] px-5 py-3 text-sm font-medium text-[color:var(--bg)] transition-transform hover:-translate-y-0.5"
+          className="press group inline-flex items-center gap-3 rounded-full bg-[color:var(--ink)] px-6 py-3.5 text-base font-medium text-[color:var(--bg)]"
         >
-          <span>See the work</span>
-          <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          See the work
+          <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </Link>
         <Link
           href="/info"
-          className="inline-flex items-center gap-3 rounded-full border border-[color:var(--hairline)] px-5 py-3 text-sm text-[color:var(--ink)] hover:bg-[color:var(--bg-elevated)]"
+          className="press inline-flex items-center rounded-full bg-[color:var(--surface)] px-6 py-3.5 text-base text-[color:var(--ink)] hover:bg-[color:var(--accent-soft)]"
         >
           About me
         </Link>
       </motion.div>
 
-      {/* Socials list — editorial table */}
-      <motion.dl
-        {...reveal(4)}
-        className="mt-24 grid gap-px overflow-hidden rounded-2xl border border-[color:var(--hairline)] bg-[color:var(--hairline)] md:mt-32 md:grid-cols-3"
+      <motion.ul
+        {...arrive(4)}
+        aria-label="Elsewhere"
+        className="mt-24 grid gap-2 md:mt-32 md:grid-cols-3"
       >
         {SOCIALS.map((s) => (
-          <a
-            key={s.label}
-            href={s.href}
-            target={s.href.startsWith("http") ? "_blank" : undefined}
-            rel={s.href.startsWith("http") ? "noreferrer" : undefined}
-            className="group flex items-center justify-between gap-4 bg-[color:var(--bg)] px-5 py-5 transition-colors hover:bg-[color:var(--bg-elevated)]"
-          >
-            <div className="flex flex-col">
-              <dt className="text-mono text-[10px] uppercase tracking-[0.18em] text-[color:var(--ink-subtle)]">
-                {s.label}
-              </dt>
-              <dd className="mt-1 text-base text-[color:var(--ink)]">{s.handle}</dd>
-            </div>
-            <ArrowUpRight className="h-4 w-4 -translate-y-0 text-[color:var(--ink-muted)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[color:var(--accent)]" />
-          </a>
+          <li key={s.label}>
+            <a
+              href={s.href}
+              target={s.href.startsWith("http") ? "_blank" : undefined}
+              rel={s.href.startsWith("http") ? "noreferrer" : undefined}
+              className="press group flex items-center justify-between gap-4 rounded-2xl bg-[color:var(--bg-elevated)] px-6 py-5 hover:bg-[color:var(--surface)]"
+            >
+              <span className="flex min-w-0 flex-col">
+                <span className="text-sm text-[color:var(--ink-muted)]">{s.label}</span>
+                <span className="mt-0.5 truncate text-lg text-[color:var(--ink)]">{s.handle}</span>
+              </span>
+              <ArrowUpRight className="h-5 w-5 shrink-0 text-[color:var(--ink-muted)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[color:var(--accent)]" />
+            </a>
+          </li>
         ))}
-      </motion.dl>
+      </motion.ul>
     </section>
   );
 }

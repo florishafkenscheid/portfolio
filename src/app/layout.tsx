@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Geist, JetBrains_Mono } from "next/font/google";
+import { Fraunces, Geist } from "next/font/google";
 import "./globals.css";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -21,12 +21,6 @@ const geist = Geist({
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
-  display: "swap",
-});
-
 export const metadata: Metadata = {
   metadataBase: new URL("https://blousy.dev"),
   ...pageMetadata({
@@ -44,13 +38,13 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${fraunces.variable} ${geist.variable} ${jetbrainsMono.variable}`}
+      className={`${fraunces.variable} ${geist.variable}`}
     >
       <body className="relative">
         <ThemeProvider>
           <Sun />
           <Nav />
-          <main className="relative z-10 pt-32 md:pt-40">{children}</main>
+          <main className="relative z-10 pt-36 md:pt-44">{children}</main>
           <Footer />
         </ThemeProvider>
       </body>

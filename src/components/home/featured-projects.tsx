@@ -4,68 +4,54 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/types/api";
+import { projectMeta } from "@/lib/utils";
 
 export function FeaturedProjects({ projects }: { projects: Project[] }) {
   const featured = projects.slice(0, 2);
 
   return (
-    <section className="relative mx-auto mt-40 max-w-[1400px] px-6 md:px-10">
-      <div className="flex items-end justify-between gap-6 border-b border-[color:var(--hairline)] pb-6">
-        <div>
-          <p className="text-mono text-[11px] uppercase tracking-[0.18em] text-[color:var(--ink-subtle)]">
-            §02 · Selected work
-          </p>
-          <h2 className="mt-3 text-display text-4xl md:text-5xl">
-            Recent work.
-          </h2>
-        </div>
+    <section className="relative mx-auto mt-40 max-w-[1400px] px-6 md:mt-56 md:px-10">
+      <div className="flex items-end justify-between gap-6">
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ type: "spring", bounce: 0, duration: 0.7 }}
+          className="text-display text-5xl md:text-7xl"
+        >
+          Recent work
+        </motion.h2>
         <Link
           href="/projects"
-          className="hidden shrink-0 items-center gap-2 text-sm text-[color:var(--ink-muted)] hover:text-[color:var(--ink)] md:inline-flex"
+          className="press group hidden shrink-0 items-center gap-2 text-base text-[color:var(--ink-muted)] hover:text-[color:var(--ink)] md:inline-flex"
         >
           All projects
-          <ArrowUpRight className="h-4 w-4" />
+          <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </Link>
       </div>
 
-      <ul className="mt-4 divide-y divide-[color:var(--hairline)]">
+      <ul className="mt-10 grid gap-4 md:mt-14 md:gap-3">
         {featured.map((project, i) => (
           <motion.li
             key={project.slug}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.7, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ type: "spring", bounce: 0, duration: 0.7, delay: 0.08 * (i + 1) }}
           >
             <Link
               href={`/projects/${project.slug}`}
-              className="group grid grid-cols-[auto_1fr_auto] items-center gap-6 py-8 md:gap-10 md:py-10"
+              className="press group grid gap-x-10 gap-y-3 rounded-2xl bg-[color:var(--bg-elevated)] px-6 py-8 hover:bg-[color:var(--surface)] md:grid-cols-[1fr_auto] md:px-10 md:py-12 press-soft"
             >
-              <span className="text-mono text-xs text-[color:var(--ink-subtle)]">
-                {String(i + 1).padStart(2, "0")}
+              <span className="text-display text-4xl leading-[1.02] text-[color:var(--ink)] md:text-6xl">
+                {project.title}
               </span>
-
-              <div className="flex flex-col gap-2">
-                <span className="text-display text-3xl text-[color:var(--ink)] transition-colors group-hover:text-[color:var(--accent)] md:text-5xl">
-                  {project.title}
-                </span>
-                <span className="max-w-2xl text-sm text-[color:var(--ink-muted)] md:text-base">
-                  {project.summary}
-                </span>
-                <span className="mt-2 flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span key={tag} className="chip">
-                      {tag}
-                    </span>
-                  ))}
-                </span>
-              </div>
-
-              <span className="text-mono text-xs uppercase tracking-[0.16em] text-[color:var(--ink-subtle)]">
-                <span className="hidden md:inline">{project.year} · </span>
-                <span className="text-[color:var(--ink-muted)]">
-                  {project.status.replace("-", " ")}
-                </span>
+              <ArrowUpRight className="hidden h-7 w-7 self-start text-[color:var(--ink-muted)] transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-[color:var(--accent)] md:block" />
+              <span className="max-w-[56ch] text-base leading-relaxed text-[color:var(--ink)] md:text-lg">
+                {project.summary}
+              </span>
+              <span className="text-sm text-[color:var(--ink-muted)] md:col-span-2">
+                {projectMeta(project)}
               </span>
             </Link>
           </motion.li>
@@ -74,7 +60,7 @@ export function FeaturedProjects({ projects }: { projects: Project[] }) {
 
       <Link
         href="/projects"
-        className="mt-6 inline-flex items-center gap-2 text-sm text-[color:var(--ink-muted)] hover:text-[color:var(--ink)] md:hidden"
+        className="press mt-6 inline-flex items-center gap-2 text-base text-[color:var(--ink-muted)] hover:text-[color:var(--ink)] md:hidden"
       >
         All projects
         <ArrowUpRight className="h-4 w-4" />

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 import { ContactForm } from "@/components/contact/contact-form";
+import { Arrive } from "@/components/motion/arrive";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact · Floris Hafkenscheid",
@@ -8,73 +9,65 @@ export const metadata: Metadata = pageMetadata({
   path: "/contact",
 });
 
+const LINK = "press text-lg text-[color:var(--ink)] hover:text-[color:var(--accent)]";
+
 export default function ContactPage() {
   return (
     <section className="relative mx-auto max-w-[1400px] px-6 md:px-10">
-      <header className="border-b border-[color:var(--hairline)] pb-10">
-        <p className="text-mono text-[11px] uppercase tracking-[0.18em] text-[color:var(--ink-subtle)]">
-          §04 · Contact
-        </p>
-        <h1 className="mt-3 text-display text-5xl md:text-7xl">Say hello.</h1>
-        <p className="mt-6 max-w-2xl text-balance text-base text-[color:var(--ink-muted)] md:text-lg">
+      <header>
+        <h1 className="text-display text-6xl leading-[0.95] tracking-[-0.04em] md:text-8xl">
+          Say hello.
+        </h1>
+        <p className="mt-6 max-w-[44ch] text-lg leading-relaxed text-[color:var(--ink)] md:text-xl">
           Whether it&apos;s about an internship, a collaboration or a question,
           I read every message.
         </p>
       </header>
 
-      <div className="mt-16 grid gap-16 md:grid-cols-12">
-        <aside className="md:col-span-4">
-          <dl className="grid gap-6 text-sm">
+      <div className="mt-16 grid gap-16 md:mt-24 lg:grid-cols-12 lg:gap-x-10">
+        <Arrive step={1} className="lg:col-span-7">
+          <ContactForm />
+        </Arrive>
+
+        <Arrive as="section" step={2} className="lg:col-span-4 lg:col-start-9" aria-label="Other ways to reach me">
+          <dl className="grid gap-8 rounded-2xl bg-[color:var(--bg-elevated)] p-6 md:p-8">
             <div>
-              <dt className="text-mono text-[10px] uppercase tracking-[0.18em] text-[color:var(--ink-subtle)]">
-                Email
-              </dt>
+              <dt className="text-sm text-[color:var(--ink-muted)]">Email</dt>
               <dd className="mt-1">
-                <a
-                  href="mailto:floris@hafkenscheid.com"
-                  className="text-[color:var(--ink)] hover:text-[color:var(--accent)]"
-                >
+                <a href="mailto:floris@hafkenscheid.com" className={LINK}>
                   floris@hafkenscheid.com
                 </a>
               </dd>
             </div>
             <div>
-              <dt className="text-mono text-[10px] uppercase tracking-[0.18em] text-[color:var(--ink-subtle)]">
-                Elsewhere
-              </dt>
-              <dd className="mt-1 flex flex-col gap-1">
+              <dt className="text-sm text-[color:var(--ink-muted)]">Elsewhere</dt>
+              <dd className="mt-1 flex flex-col items-start gap-1">
                 <a
                   href="https://github.com/florishafkenscheid"
                   target="_blank"
                   rel="noreferrer"
-                  className="text-[color:var(--ink)] hover:text-[color:var(--accent)]"
+                  className={LINK}
                 >
-                  github.com/florishafkenscheid
+                  GitHub
                 </a>
                 <a
                   href="https://www.linkedin.com/in/florishafkenscheid/"
                   target="_blank"
                   rel="noreferrer"
-                  className="text-[color:var(--ink)] hover:text-[color:var(--accent)]"
+                  className={LINK}
                 >
-                  linkedin.com/in/florishafkenscheid
+                  LinkedIn
                 </a>
               </dd>
             </div>
             <div>
-              <dt className="text-mono text-[10px] uppercase tracking-[0.18em] text-[color:var(--ink-subtle)]">
-                Response time
-              </dt>
-              <dd className="mt-1 text-[color:var(--ink-muted)]">
+              <dt className="text-sm text-[color:var(--ink-muted)]">Response time</dt>
+              <dd className="mt-1 text-lg text-[color:var(--ink)]">
                 Usually within two working days.
               </dd>
             </div>
           </dl>
-        </aside>
-
-        <div className="md:col-span-8">
-          <ContactForm />
-        </div>
+        </Arrive>
       </div>
     </section>
   );

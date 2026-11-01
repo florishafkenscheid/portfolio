@@ -55,7 +55,7 @@ export const PROJECTS: Project[] = [
     title: "BELT",
     summary:
       "A cross-platform benchmarking and testing suite for measuring and comparing Factorio UPS performance.",
-    image: "/projects/belt.png",
+    image: null,
     githubUrl: "https://github.com/florishafkenscheid/belt",
     liveUrl: null,
     year: 2025,
@@ -73,7 +73,7 @@ export const PROJECTS: Project[] = [
     title: "Sharpfish",
     summary:
       "A .NET wrapper library for talking to UCI chess engines such as Stockfish.",
-    image: "/projects/sharpfish.png",
+    image: null,
     githubUrl: "https://github.com/florishafkenscheid/Sharpfish",
     liveUrl: null,
     year: 2023,
