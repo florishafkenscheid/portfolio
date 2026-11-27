@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <!-- The site's sun. Colours are the --sun-* tokens from globals.css, as hex;
+  <!-- The site's sun. Colours are the sun-core, sun-mid and sun-edge tokens
+       from globals.css, as hex (no double hyphen: it ends an XML comment);
        the dark edge is lifted so the sun stays visible on a dark tab bar. -->
   <style>
     .core { stop-color: #bdfeff; }
