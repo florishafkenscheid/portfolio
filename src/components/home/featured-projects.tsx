@@ -6,7 +6,7 @@ import type { Project } from "@/types/api";
 import { Arrive } from "@/components/motion/arrive";
 
 export function FeaturedProjects({ projects }: { projects: Project[] }) {
-  const featured = projects.slice(0, 2);
+  const featured = projects.slice(0, 4);
 
   return (
     <section className="relative mx-auto mt-40 max-w-[1400px] px-6 md:px-10">
