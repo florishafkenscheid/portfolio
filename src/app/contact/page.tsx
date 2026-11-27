@@ -19,7 +19,7 @@ export default function ContactPage() {
           Say hello.
         </h1>
         <p className="mt-6 max-w-[44ch] text-lg leading-relaxed text-[color:var(--ink)] md:text-xl">
-          Whether it&apos;s about an internship, a collaboration or a question,
+          Whether it&apos;s about a job, a collaboration or a question,
           I read every message.
         </p>
       </header>

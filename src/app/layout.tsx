@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   ...pageMetadata({
     title: "Floris Hafkenscheid",
     description:
-      "Projects by Floris Hafkenscheid, a computer-science graduate working on Rust backends, identity infrastructure and developer tools.",
+      "Projects by Floris Hafkenscheid, a backend developer working on Rust services, identity infrastructure and developer tools.",
     path: "/",
   }),
 };

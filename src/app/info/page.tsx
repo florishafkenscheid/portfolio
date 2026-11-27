@@ -12,37 +12,38 @@ export const metadata: Metadata = pageMetadata({
 
 const FACTS: Array<{ label: string; value: string }> = [
   { label: "Based in", value: "Netherlands" },
-  { label: "Graduated", value: "2026" },
-  { label: "Working with", value: "Rust · Java · C#" },
-  { label: "Curious about", value: "Compilers · ML systems · Game engines" },
+  { label: "Graduated", value: "2026, cum laude" },
+  { label: "Working with", value: "Rust · Python · SQL" },
+  { label: "Curious about", value: "Compilers · Game engines" },
+  { label: "Speaks", value: "Dutch · German · English" },
   { label: "Off-screen", value: "Volleyball · Golf · Motorsports" },
-  { label: "Open to", value: "Internships · Collaborations · Coffee" },
+  { label: "Open to", value: "Junior backend roles · Coffee" },
 ];
 
 const TIMELINE = [
   {
     year: "2026",
-    title: "Graduated",
+    title: "Graduated, and stayed on at Impierce",
     detail:
-      "Finished my degree and started looking for work in systems and AI.",
+      "Started at Impierce as an intern in April, working on their open-source Rust SSI agent: the authorization layer, credential reissuance, key management with AWS KMS and STACKIT, and event-store checks at startup. Graduated cum laude in October and stayed on part-time.",
   },
   {
     year: "2025",
-    title: "First internship",
+    title: "BELT and a first internship",
     detail:
-      "Built backend services in a small team, and learned how much of the job is reading other people's code.",
+      "Released BELT, which has since passed 7,000 downloads. Interned at Stichting Examenkamer, building a Python scraper that checks data at a scale nobody could do by hand, and stayed on part-time.",
   },
   {
     year: "2024",
-    title: "First serious projects",
+    title: "Software Development, and a real backend",
     detail:
-      "BELT and Sharpfish became the main projects.",
+      "Started the Software Development programme at Windesheim. Took over the backend of Sequoia, a Wynncraft guild of about 1,000 members: PostgreSQL, a REST API, a Discord bot and live WebSockets.",
   },
   {
     year: "2023",
     title: "Started writing tools instead of just using them",
     detail:
-      "Started publishing plugins and small utilities on GitHub, and other people started using them.",
+      "Started publishing plugins and small utilities on GitHub, Sharpfish among them, and other people started using them.",
   },
 ];
 
@@ -62,9 +63,9 @@ export default function InfoPage() {
             inside.
           </p>
           <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-[color:var(--ink)] md:text-xl">
-            I graduated in 2026 and I&apos;m looking for a place to do this
-            work professionally, with people who care about getting the
-            details right. Next, I want to work on AI and data systems.
+            I graduated cum laude in 2026 and I&apos;m looking for a
+            full-time backend role, building reliable services in Rust or
+            Python with people who care about getting the details right.
           </p>
 
           <Link

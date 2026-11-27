@@ -9,6 +9,6 @@ export default function Image() {
     eyebrow: "Portfolio",
     title: "Floris Hafkenscheid",
     summary:
-      "Computer-science graduate. Rust backends, identity infrastructure and developer tools.",
+      "Backend developer. Rust services, identity infrastructure and developer tools.",
   });
 }

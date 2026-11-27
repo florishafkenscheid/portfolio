@@ -47,8 +47,8 @@ export function Hero() {
         {...arrive(1)}
         className="mt-8 sm:max-w-[34ch] text-lg leading-snug text-[color:var(--ink)] sm:text-xl md:mt-10 md:text-2xl"
       >
-        Lately I&apos;ve been working on authorization and credential
-        reissuance in Rust, and on tools that make Factorio benchmarks
+        Lately I&apos;ve been working on authorization and key management
+        in Rust, and on tools that make Factorio benchmarks
         repeatable.
       </motion.p>
 
@@ -56,7 +56,7 @@ export function Hero() {
         {...arrive(2)}
         className="mt-4 max-w-[46ch] text-base leading-relaxed text-[color:var(--ink-muted)] md:text-lg"
       >
-        Computer-science graduate, 2026. Open to internships.
+        Software Development graduate, cum laude, 2026. Available for a full-time junior backend role in Rust or Python.
       </motion.p>
 
       <motion.div
