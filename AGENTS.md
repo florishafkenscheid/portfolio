@@ -53,7 +53,7 @@ type Project = {
 
 Canonical project data lives in [`src/lib/project-data.ts`](src/lib/project-data.ts)
 and is synced into `data/portfolio.db` on the first request after each server start
-(upserted, with rows for removed slugs deleted). Project screenshots, when added, go in `public/projects/`.
+(upserted, with rows for removed slugs deleted). Screenshots live in `public/projects/`.
 
 Contact submissions are stored in SQLite. Set `CONTACT_DISCORD_WEBHOOK_URL` to
 also send each submission as a Discord embed.
