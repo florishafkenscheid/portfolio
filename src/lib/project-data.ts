@@ -57,7 +57,7 @@ export const PROJECTS: Project[] = [
     summary:
       "Issuer keys that live in AWS KMS or STACKIT KMS and sign there, for Impierce's open-source SSI agent.",
     image: null,
-    githubUrl: "https://github.com/impierce/ssi-agent/stack/471",
+    githubUrl: "https://github.com/impierce/ssi-agent/pull/428",
     liveUrl: null,
     year: 2026,
     status: "in-progress",
