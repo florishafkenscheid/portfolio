@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/types/api";
+import { Arrive } from "@/components/motion/arrive";
 
 export function FeaturedProjects({ projects }: { projects: Project[] }) {
   const featured = projects.slice(0, 2);
@@ -21,25 +21,19 @@ export function FeaturedProjects({ projects }: { projects: Project[] }) {
         </div>
         <Link
           href="/projects"
-          className="hidden shrink-0 items-center gap-2 text-sm text-[color:var(--ink-muted)] hover:text-[color:var(--ink)] md:inline-flex"
+          className="press group hidden shrink-0 items-center gap-2 text-base text-[color:var(--ink-muted)] hover:text-[color:var(--ink)] md:inline-flex"
         >
           All projects
-          <ArrowUpRight className="h-4 w-4" />
+          <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </Link>
       </div>
 
       <ul className="mt-4 divide-y divide-[color:var(--hairline)]">
         {featured.map((project, i) => (
-          <motion.li
-            key={project.slug}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.7, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
-          >
+          <Arrive as="li" key={project.slug} step={i}>
             <Link
               href={`/projects/${project.slug}`}
-              className="group grid grid-cols-[auto_1fr_auto] items-center gap-6 py-8 md:gap-10 md:py-10"
+              className="press press-soft group grid grid-cols-[auto_1fr_auto] items-center gap-6 rounded-2xl py-8 md:-mx-6 md:gap-10 md:px-6 md:py-10 md:hover:bg-[color:var(--bg-elevated)]/70"
             >
               <span className="text-mono text-xs text-[color:var(--ink-subtle)]">
                 {String(i + 1).padStart(2, "0")}
@@ -49,7 +43,7 @@ export function FeaturedProjects({ projects }: { projects: Project[] }) {
                 <span className="text-display text-3xl text-[color:var(--ink)] transition-colors group-hover:text-[color:var(--accent)] md:text-5xl">
                   {project.title}
                 </span>
-                <span className="max-w-2xl text-sm text-[color:var(--ink-muted)] md:text-base">
+                <span className="max-w-2xl text-base leading-relaxed text-[color:var(--ink)]">
                   {project.summary}
                 </span>
                 <span className="mt-2 flex flex-wrap gap-2">
@@ -68,13 +62,13 @@ export function FeaturedProjects({ projects }: { projects: Project[] }) {
                 </span>
               </span>
             </Link>
-          </motion.li>
+          </Arrive>
         ))}
       </ul>
 
       <Link
         href="/projects"
-        className="mt-6 inline-flex items-center gap-2 text-sm text-[color:var(--ink-muted)] hover:text-[color:var(--ink)] md:hidden"
+        className="press mt-6 inline-flex items-center gap-2 text-base text-[color:var(--ink-muted)] hover:text-[color:var(--ink)] md:hidden"
       >
         All projects
         <ArrowUpRight className="h-4 w-4" />

@@ -55,8 +55,8 @@ export function ContactForm() {
             className="flex flex-col items-start gap-4 rounded-2xl border border-[color:var(--hairline)] bg-[color:var(--bg-elevated)] p-8"
           >
             <CheckCircle2 className="h-8 w-8 text-[color:var(--accent)]" />
-            <h3 className="text-display text-3xl">Sent.</h3>
-            <p className="max-w-prose text-[color:var(--ink-muted)]">
+            <h2 className="text-display text-4xl">Sent.</h2>
+            <p className="max-w-prose text-lg leading-relaxed text-[color:var(--ink)]">
               Thanks for your message. I&apos;ll reply within a couple of days.
               If it&apos;s urgent, email me at{" "}
               <a
@@ -70,7 +70,7 @@ export function ContactForm() {
             <button
               type="button"
               onClick={() => setStatus("idle")}
-              className="mt-2 text-sm text-[color:var(--ink-muted)] underline-offset-4 hover:underline"
+              className="press mt-2 text-base text-[color:var(--ink-muted)] underline-offset-4 hover:text-[color:var(--ink)] hover:underline"
             >
               Send another message
             </button>
@@ -83,7 +83,7 @@ export function ContactForm() {
             exit={{ opacity: 0 }}
             onSubmit={onSubmit}
             noValidate
-            className="grid gap-5"
+            className="grid gap-8"
           >
             <Field
               id="name"
@@ -115,16 +115,16 @@ export function ContactForm() {
             />
 
             {errors.form && (
-              <p className="text-sm text-red-400">{errors.form}</p>
+              <p role="alert" className="text-base text-red-400">{errors.form}</p>
             )}
 
             <button
               type="submit"
               disabled={status === "submitting"}
-              className="group mt-2 inline-flex items-center justify-center gap-3 self-start rounded-full bg-[color:var(--ink)] px-6 py-3 text-sm font-medium text-[color:var(--bg)] transition-transform hover:-translate-y-0.5 disabled:cursor-progress disabled:opacity-60"
+              className="press group inline-flex items-center justify-center gap-3 justify-self-start rounded-full bg-[color:var(--ink)] px-6 py-3.5 text-base font-medium text-[color:var(--bg)] disabled:cursor-progress disabled:opacity-60"
             >
               <span>{status === "submitting" ? "Sending…" : "Send message"}</span>
-              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </button>
           </motion.form>
         )}
@@ -155,7 +155,7 @@ function Field({
   autoComplete?: string;
 }) {
   const baseClass =
-    "w-full resize-none border-b border-[color:var(--hairline)] bg-transparent px-0 py-3 text-lg text-[color:var(--ink)] outline-none transition-colors focus:border-[color:var(--accent)] placeholder:text-[color:var(--ink-subtle)]";
+    "w-full resize-none border-b border-[color:var(--hairline)] bg-transparent px-0 py-3 text-xl text-[color:var(--ink)] outline-none transition-colors focus:border-[color:var(--accent)] placeholder:text-[color:var(--ink-subtle)]";
 
   return (
     <div className="grid gap-1">

@@ -22,14 +22,13 @@ const SOCIALS = [
   },
 ] as const;
 
-const EASE = [0.16, 1, 0.3, 1] as const;
-
+// Critically damped: things arrive and settle, nothing overshoots.
 function reveal(i: number) {
   return {
     initial: { opacity: 0, y: 22 },
     animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.9, delay: 0.1 * i, ease: EASE },
-  };
+    transition: { type: "spring", bounce: 0, duration: 0.8, delay: 0.09 * i },
+  } as const;
 }
 
 export function Hero() {
@@ -82,14 +81,14 @@ export function Hero() {
       >
         <Link
           href="/projects"
-          className="group inline-flex items-center gap-3 rounded-full bg-[color:var(--ink)] px-5 py-3 text-sm font-medium text-[color:var(--bg)] transition-transform hover:-translate-y-0.5"
+          className="press group inline-flex items-center gap-3 rounded-full bg-[color:var(--ink)] px-6 py-3.5 text-base font-medium text-[color:var(--bg)]"
         >
           <span>See the work</span>
-          <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </Link>
         <Link
           href="/info"
-          className="inline-flex items-center gap-3 rounded-full border border-[color:var(--hairline)] px-5 py-3 text-sm text-[color:var(--ink)] hover:bg-[color:var(--bg-elevated)]"
+          className="press inline-flex items-center gap-3 rounded-full border border-[color:var(--hairline)] bg-[color:var(--bg-elevated)]/60 px-6 py-3.5 text-base text-[color:var(--ink)] backdrop-blur-sm hover:bg-[color:var(--surface)]"
         >
           About me
         </Link>
@@ -106,15 +105,15 @@ export function Hero() {
             href={s.href}
             target={s.href.startsWith("http") ? "_blank" : undefined}
             rel={s.href.startsWith("http") ? "noreferrer" : undefined}
-            className="group flex items-center justify-between gap-4 bg-[color:var(--bg)] px-5 py-5 transition-colors hover:bg-[color:var(--bg-elevated)]"
+            className="press group flex items-center justify-between gap-4 bg-[color:var(--bg)] px-6 py-5 hover:bg-[color:var(--bg-elevated)]"
           >
-            <div className="flex flex-col">
+            <div className="flex min-w-0 flex-col">
               <dt className="text-mono text-[10px] uppercase tracking-[0.18em] text-[color:var(--ink-subtle)]">
                 {s.label}
               </dt>
-              <dd className="mt-1 text-base text-[color:var(--ink)]">{s.handle}</dd>
+              <dd className="mt-1 truncate text-lg text-[color:var(--ink)]">{s.handle}</dd>
             </div>
-            <ArrowUpRight className="h-4 w-4 -translate-y-0 text-[color:var(--ink-muted)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[color:var(--accent)]" />
+            <ArrowUpRight className="h-5 w-5 shrink-0 text-[color:var(--ink-muted)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[color:var(--accent)]" />
           </a>
         ))}
       </motion.dl>

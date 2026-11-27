@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { GithubIcon } from "@/components/icons/github";
 import { pageMetadata } from "@/lib/metadata";
+import { Arrive } from "@/components/motion/arrive";
 import { getProjectBySlug, listProjects } from "@/server/repositories/projects";
 import { ensureSeeded } from "@/server/seed";
 
@@ -55,9 +56,9 @@ export default async function ProjectDetailPage({
       {/* Back row */}
       <Link
         href="/projects"
-        className="inline-flex items-center gap-2 text-mono text-[11px] uppercase tracking-[0.18em] text-[color:var(--ink-subtle)] hover:text-[color:var(--ink)]"
+        className="press group inline-flex items-center gap-2 text-mono text-[11px] uppercase tracking-[0.18em] text-[color:var(--ink-subtle)] hover:text-[color:var(--ink)]"
       >
-        <ArrowLeft className="h-3.5 w-3.5" />
+        <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" />
         Back to projects
       </Link>
 
@@ -74,22 +75,28 @@ export default async function ProjectDetailPage({
           >
             {project.title}
           </h1>
-          <p className="mt-6 max-w-2xl text-balance text-lg text-[color:var(--ink-muted)] md:text-xl">
-            {project.summary}
-          </p>
+          <Arrive step={1}>
+            <p className="mt-6 max-w-[48ch] text-lg leading-snug text-[color:var(--ink)] sm:text-xl lg:text-2xl">
+              {project.summary}
+            </p>
+          </Arrive>
         </div>
 
-        <div className="flex flex-wrap items-start gap-3 md:flex-col md:items-end">
+        <Arrive step={2} className="flex flex-wrap items-start gap-3 md:flex-col md:items-end">
           {project.githubUrl && (
             <a
               href={project.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-[color:var(--hairline)] bg-[color:var(--bg-elevated)] px-4 py-2 text-sm hover:bg-[color:var(--surface)]"
+              className={
+                project.liveUrl
+                  ? "press group inline-flex items-center gap-2 rounded-full border border-[color:var(--hairline)] bg-[color:var(--bg-elevated)] px-5 py-3 text-base hover:bg-[color:var(--surface)]"
+                  : "press group inline-flex items-center gap-2 rounded-full bg-[color:var(--ink)] px-5 py-3 text-base font-medium text-[color:var(--bg)]"
+              }
             >
               <GithubIcon className="h-4 w-4" />
-              View source
-              <ArrowUpRight className="h-3.5 w-3.5" />
+              View the source
+              <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
           )}
           {project.liveUrl && (
@@ -97,10 +104,10 @@ export default async function ProjectDetailPage({
               href={project.liveUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-[color:var(--ink)] px-4 py-2 text-sm text-[color:var(--bg)]"
+              className="press group inline-flex items-center gap-2 rounded-full bg-[color:var(--ink)] px-5 py-3 text-base font-medium text-[color:var(--bg)]"
             >
-              Live
-              <ArrowUpRight className="h-3.5 w-3.5" />
+              Open the live site
+              <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
           )}
           <div className="mt-2 flex flex-wrap gap-1.5">
@@ -110,7 +117,7 @@ export default async function ProjectDetailPage({
               </span>
             ))}
           </div>
-        </div>
+        </Arrive>
       </header>
 
       {project.image && (
@@ -128,6 +135,7 @@ export default async function ProjectDetailPage({
       )}
 
       {/* Metadata strip */}
+      <Arrive step={3}>
       <dl className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[color:var(--hairline)] bg-[color:var(--hairline)] md:grid-cols-4">
         <div className="bg-[color:var(--bg-elevated)] px-5 py-5">
           <dt className="text-mono text-[10px] uppercase tracking-[0.18em] text-[color:var(--ink-subtle)]">
@@ -162,61 +170,69 @@ export default async function ProjectDetailPage({
           </dd>
         </div>
       </dl>
+      </Arrive>
 
       {/* Narrative trio — the heart of the page */}
-      <section className="mt-24 grid gap-12 md:mt-32 md:grid-cols-12 md:gap-x-10">
+      <div className="mt-24 grid gap-20 md:mt-36 md:gap-28">
         {NARRATIVE_BLOCKS.map((block, i) => (
-          <div
+          <section
             key={block.key}
-            className="md:col-span-12 md:grid md:grid-cols-12 md:gap-x-10"
+            className="grid gap-6 md:grid-cols-12 md:gap-x-10"
           >
-            <div className="md:col-span-3">
+            <Arrive className="md:col-span-4">
               <p className="text-mono text-[11px] uppercase tracking-[0.18em] text-[color:var(--ink-subtle)]">
                 {block.label}
               </p>
-              <h2 className="mt-2 text-display text-3xl">{block.title}</h2>
-            </div>
-            <NarrativeBody
-              text={project.narrative[block.key]}
-              dropCap={i === 0}
-            />
-          </div>
+              <h2 className="mt-3 text-display text-4xl leading-[1.05] md:text-5xl">
+                {block.title}
+              </h2>
+            </Arrive>
+            <Arrive step={1} className="md:col-span-8">
+              <NarrativeBody
+                text={project.narrative[block.key]}
+                dropCap={i === 0}
+              />
+            </Arrive>
+          </section>
         ))}
-      </section>
+      </div>
 
       {/* Prev / next navigation */}
-      <nav className="mt-32 grid gap-6 border-t border-[color:var(--hairline)] pt-10 md:grid-cols-2">
+      <nav
+        aria-label="More projects"
+        className="mt-32 grid gap-6 border-t border-[color:var(--hairline)] pt-10 md:mt-44 md:grid-cols-2"
+      >
         {prev ? (
           <Link
             href={`/projects/${prev.slug}`}
-            className="group flex items-center justify-between gap-4 rounded-2xl border border-[color:var(--hairline)] bg-[color:var(--bg-elevated)] p-5 hover:bg-[color:var(--surface)]"
+            className="press press-soft group flex items-center justify-between gap-5 rounded-2xl border border-[color:var(--hairline)] bg-[color:var(--bg-elevated)] px-6 py-6 hover:bg-[color:var(--surface)]"
           >
-            <ArrowLeft className="h-4 w-4 text-[color:var(--ink-muted)]" />
+            <ArrowLeft className="h-5 w-5 shrink-0 text-[color:var(--ink-muted)] transition-transform duration-200 group-hover:-translate-x-0.5 group-hover:text-[color:var(--accent)]" />
             <div className="flex flex-1 flex-col">
               <span className="text-mono text-[10px] uppercase tracking-[0.18em] text-[color:var(--ink-subtle)]">
                 Previous
               </span>
-              <span className="text-display text-xl">{prev.title}</span>
+              <span className="text-display text-2xl">{prev.title}</span>
             </div>
           </Link>
         ) : (
-          <div />
+          <div className="hidden md:block" />
         )}
         {next ? (
           <Link
             href={`/projects/${next.slug}`}
-            className="group flex items-center justify-between gap-4 rounded-2xl border border-[color:var(--hairline)] bg-[color:var(--bg-elevated)] p-5 hover:bg-[color:var(--surface)] md:text-right"
+            className="press press-soft group flex items-center justify-between gap-5 rounded-2xl border border-[color:var(--hairline)] bg-[color:var(--bg-elevated)] px-6 py-6 hover:bg-[color:var(--surface)] md:text-right"
           >
             <div className="flex flex-1 flex-col md:items-end">
               <span className="text-mono text-[10px] uppercase tracking-[0.18em] text-[color:var(--ink-subtle)]">
                 Next
               </span>
-              <span className="text-display text-xl">{next.title}</span>
+              <span className="text-display text-2xl">{next.title}</span>
             </div>
-            <ArrowUpRight className="h-4 w-4 text-[color:var(--ink-muted)] group-hover:text-[color:var(--accent)]" />
+            <ArrowRight className="h-5 w-5 shrink-0 text-[color:var(--ink-muted)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[color:var(--accent)]" />
           </Link>
         ) : (
-          <div />
+          <div className="hidden md:block" />
         )}
       </nav>
     </article>
@@ -248,12 +264,12 @@ function parseNarrative(text: string): NarrativeSegment[] {
 function NarrativeBody({ text, dropCap }: { text: string; dropCap: boolean }) {
   const segments = parseNarrative(text);
   return (
-    <div className="mt-4 flex max-w-[62ch] flex-col gap-6 md:col-span-9 md:mt-0">
+    <div className="flex max-w-[62ch] flex-col gap-6">
       {segments.map((segment, i) =>
         segment.kind === "text" ? (
           <p
             key={i}
-            className="text-lg leading-relaxed text-[color:var(--ink-muted)] md:text-xl"
+            className="text-lg leading-relaxed text-[color:var(--ink)] md:text-xl"
           >
             {dropCap && i === 0 ? (
               <>

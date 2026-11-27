@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
+import { Arrive } from "@/components/motion/arrive";
 import { ArrowUpRight } from "lucide-react";
 
 export const metadata: Metadata = pageMetadata({
@@ -58,24 +59,24 @@ export default function InfoPage() {
 
       {/* Bio — editorial 12-col with dropcap */}
       <div className="mt-16 grid gap-12 md:grid-cols-12">
-        <aside className="md:col-span-4">
+        <Arrive as="section" step={1} aria-label="Facts" className="md:col-span-4">
           <dl className="grid gap-px overflow-hidden rounded-2xl border border-[color:var(--hairline)] bg-[color:var(--hairline)]">
             {FACTS.map((fact) => (
               <div
                 key={fact.label}
-                className="grid grid-cols-[7rem_1fr] items-baseline gap-3 bg-[color:var(--bg-elevated)] px-4 py-3"
+                className="grid grid-cols-[7rem_1fr] items-baseline gap-3 bg-[color:var(--bg-elevated)] px-5 py-4"
               >
                 <dt className="text-mono text-[10px] uppercase tracking-[0.16em] text-[color:var(--ink-subtle)]">
                   {fact.label}
                 </dt>
-                <dd className="text-sm text-[color:var(--ink)]">{fact.value}</dd>
+                <dd className="text-base text-[color:var(--ink)]">{fact.value}</dd>
               </div>
             ))}
           </dl>
-        </aside>
+        </Arrive>
 
-        <div className="md:col-span-8">
-          <p className="max-w-[60ch] text-lg leading-relaxed text-[color:var(--ink-muted)] md:text-xl">
+        <Arrive className="md:col-span-8">
+          <p className="max-w-[60ch] text-lg leading-relaxed text-[color:var(--ink)] md:text-xl">
             <span
               className="float-left mr-3 text-display text-[5rem] leading-[0.85] text-[color:var(--accent)]"
               style={{ fontVariationSettings: '"opsz" 144' }}
@@ -87,7 +88,7 @@ export default function InfoPage() {
             fit, or because I wanted to see how something worked from the
             inside.
           </p>
-          <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-[color:var(--ink-muted)] md:text-xl">
+          <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-[color:var(--ink)] md:text-xl">
             I graduated cum laude in 2026 and I&apos;m looking for a
             full-time backend role, building reliable services in Rust or
             Python with people who care about getting the details right.
@@ -95,12 +96,12 @@ export default function InfoPage() {
 
           <Link
             href="/contact"
-            className="mt-10 inline-flex items-center gap-3 rounded-full bg-[color:var(--ink)] px-5 py-3 text-sm font-medium text-[color:var(--bg)] transition-transform hover:-translate-y-0.5"
+            className="press group mt-10 inline-flex items-center gap-3 rounded-full bg-[color:var(--ink)] px-6 py-3.5 text-base font-medium text-[color:var(--bg)]"
           >
             Get in touch
-            <ArrowUpRight className="h-4 w-4" />
+            <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
-        </div>
+        </Arrive>
       </div>
 
       {/* Timeline */}
@@ -114,22 +115,23 @@ export default function InfoPage() {
 
         <ol className="mt-2 divide-y divide-[color:var(--hairline)]">
           {TIMELINE.map((entry) => (
-            <li
+            <Arrive
+              as="li"
               key={entry.year}
-              className="grid grid-cols-1 gap-3 py-8 md:grid-cols-[8rem_1fr] md:gap-12"
+              className="grid grid-cols-1 gap-3 py-10 md:grid-cols-[8rem_1fr] md:gap-12"
             >
               <span className="text-mono text-sm uppercase tracking-[0.16em] text-[color:var(--ink-subtle)]">
                 {entry.year}
               </span>
               <div className="max-w-[60ch]">
-                <h3 className="text-display text-2xl text-[color:var(--ink)]">
+                <h3 className="text-display text-3xl text-[color:var(--ink)]">
                   {entry.title}
                 </h3>
-                <p className="mt-2 text-base text-[color:var(--ink-muted)]">
+                <p className="mt-3 text-lg leading-relaxed text-[color:var(--ink)]">
                   {entry.detail}
                 </p>
               </div>
-            </li>
+            </Arrive>
           ))}
         </ol>
       </section>

@@ -11,12 +11,12 @@ export default function NotFound() {
         <br />
         here.
       </h1>
-      <p className="max-w-prose text-lg text-[color:var(--ink-muted)]">
+      <p className="max-w-prose text-xl text-[color:var(--ink)]">
         This page doesn&apos;t exist, or it has moved.
       </p>
       <Link
         href="/"
-        className="inline-flex items-center gap-3 rounded-full bg-[color:var(--ink)] px-5 py-3 text-sm text-[color:var(--bg)]"
+        className="press inline-flex items-center gap-3 rounded-full bg-[color:var(--ink)] px-6 py-3.5 text-base font-medium text-[color:var(--bg)]"
       >
         Back to the home page
       </Link>

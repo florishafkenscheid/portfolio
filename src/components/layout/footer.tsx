@@ -11,7 +11,7 @@ export function Footer() {
             href="https://github.com/florishafkenscheid"
             target="_blank"
             rel="noreferrer"
-            className="hover:text-[color:var(--ink)]"
+            className="press hover:text-[color:var(--ink)]"
           >
             github
           </a>
@@ -19,11 +19,11 @@ export function Footer() {
             href="https://www.linkedin.com/in/florishafkenscheid/"
             target="_blank"
             rel="noreferrer"
-            className="hover:text-[color:var(--ink)]"
+            className="press hover:text-[color:var(--ink)]"
           >
             linkedin
           </a>
-          <a href="mailto:floris@hafkenscheid.com" className="hover:text-[color:var(--ink)]">
+          <a href="mailto:floris@hafkenscheid.com" className="press hover:text-[color:var(--ink)]">
             email
           </a>
           <span className="opacity-60">© {new Date().getFullYear()}</span>

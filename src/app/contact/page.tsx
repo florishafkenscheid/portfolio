@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 import { ContactForm } from "@/components/contact/contact-form";
+import { Arrive } from "@/components/motion/arrive";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact · Floris Hafkenscheid",
@@ -16,15 +17,15 @@ export default function ContactPage() {
           §04 · Contact
         </p>
         <h1 className="mt-3 text-display text-5xl md:text-7xl">Say hello.</h1>
-        <p className="mt-6 max-w-2xl text-balance text-base text-[color:var(--ink-muted)] md:text-lg">
+        <p className="mt-6 max-w-2xl text-balance text-lg text-[color:var(--ink)] md:text-xl">
           Whether it&apos;s about a job, a collaboration or a question,
           I read every message.
         </p>
       </header>
 
       <div className="mt-16 grid gap-16 md:grid-cols-12">
-        <aside className="md:col-span-4">
-          <dl className="grid gap-6 text-sm">
+        <Arrive as="section" step={1} aria-label="Elsewhere" className="md:col-span-4">
+          <dl className="grid gap-6 text-base">
             <div>
               <dt className="text-mono text-[10px] uppercase tracking-[0.18em] text-[color:var(--ink-subtle)]">
                 Email
@@ -70,11 +71,11 @@ export default function ContactPage() {
               </dd>
             </div>
           </dl>
-        </aside>
+        </Arrive>
 
-        <div className="md:col-span-8">
+        <Arrive className="md:col-span-8">
           <ContactForm />
-        </div>
+        </Arrive>
       </div>
     </section>
   );

@@ -24,22 +24,23 @@ export function Nav() {
       <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-6">
         <Link
           href="/"
-          className="group flex items-baseline gap-3 text-mono text-xs uppercase tracking-[0.18em] text-[color:var(--ink)]"
+          className="press group flex items-baseline gap-3 text-mono text-xs uppercase tracking-[0.18em] text-[color:var(--ink)]"
         >
           <span className="inline-block h-2 w-2 rounded-full bg-[color:var(--accent)] shadow-[0_0_12px_var(--ring)]" />
           <span>F. Hafkenscheid</span>
           <span className="hidden text-[color:var(--ink-subtle)] sm:inline">/ Portfolio · 2026</span>
         </Link>
 
-        <nav className="hidden items-center gap-1 rounded-full border border-[color:var(--hairline)] bg-[color:var(--bg-elevated)]/60 px-2 py-1.5 backdrop-blur-md md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-1 rounded-full border border-[color:var(--hairline)] bg-[color:var(--bg-elevated)]/60 px-2 py-1.5 backdrop-blur-md md:flex">
           {LINKS.map((link) => {
             const active = isActive(link.href);
             return (
               <Link
                 key={link.href}
                 href={link.href}
+                aria-current={active ? "page" : undefined}
                 className={cn(
-                  "group relative inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm transition-colors",
+                  "press group relative inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm transition-colors",
                   active
                     ? "text-[color:var(--accent-ink)]"
                     : "text-[color:var(--ink-muted)] hover:text-[color:var(--ink)]"
@@ -49,7 +50,7 @@ export function Nav() {
                   <motion.span
                     layoutId="nav-pill"
                     className="absolute inset-0 -z-10 rounded-full bg-[color:var(--accent)]"
-                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    transition={{ type: "spring", bounce: 0.15, duration: 0.4 }}
                   />
                 )}
                 <span className="text-mono text-[10px] opacity-60">{link.index}</span>
@@ -65,15 +66,16 @@ export function Nav() {
       </div>
 
       {/* Mobile nav row */}
-      <nav className="mx-auto mt-4 flex max-w-[1400px] items-center gap-1 overflow-x-auto rounded-full border border-[color:var(--hairline)] bg-[color:var(--bg-elevated)]/60 px-2 py-1.5 backdrop-blur-md md:hidden">
+      <nav aria-label="Main" className="mx-auto mt-4 flex max-w-[1400px] items-center gap-1 overflow-x-auto rounded-full border border-[color:var(--hairline)] bg-[color:var(--bg-elevated)]/60 px-2 py-1.5 backdrop-blur-md md:hidden">
         {LINKS.map((link) => {
           const active = isActive(link.href);
           return (
             <Link
               key={link.href}
               href={link.href}
+              aria-current={active ? "page" : undefined}
               className={cn(
-                "relative inline-flex shrink-0 items-center gap-2 rounded-full px-3 py-1.5 text-xs",
+                "press relative inline-flex shrink-0 items-center gap-2 rounded-full px-3 py-1.5 text-xs",
                 active
                   ? "text-[color:var(--accent-ink)]"
                   : "text-[color:var(--ink-muted)]"
@@ -83,7 +85,7 @@ export function Nav() {
                 <motion.span
                   layoutId="nav-pill-mobile"
                   className="absolute inset-0 -z-10 rounded-full bg-[color:var(--accent)]"
-                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  transition={{ type: "spring", bounce: 0.15, duration: 0.4 }}
                 />
               )}
               <span className="text-mono text-[9px] opacity-60">{link.index}</span>
