@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- The site's sun. Colours are the --sun-* tokens from globals.css, as hex;
+       the dark edge is lifted so the sun stays visible on a dark tab bar. -->
+  <style>
+    .core { stop-color: #bdfeff; }
+    .mid { stop-color: #0ce2ff; }
+    .edge { stop-color: #00b5ff; }
+    @media (prefers-color-scheme: dark) {
+      .core { stop-color: #d296ff; }
+      .mid { stop-color: #8b3ae5; }
+      .edge { stop-color: #5b14b8; }
+    }
+  </style>
+  <defs>
+    <radialGradient id="sun" cx="38%" cy="35%" r="70%">
+      <stop offset="0" class="core" />
+      <stop offset="0.55" class="mid" />
+      <stop offset="1" class="edge" />
+    </radialGradient>
+  </defs>
+  <circle cx="16" cy="16" r="15" fill="url(#sun)" />
+</svg>
